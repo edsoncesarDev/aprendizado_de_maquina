@@ -1,138 +1,95 @@
 # Entendimento de negócio
+
+O tema **Phishing e URLs maliciosas** descreve uma organização cujos
+colaboradores recebem centenas de links por dia. Alguns links de phishing podem
+passar pelo filtro enquanto estiverem fora da lista de bloqueio. Um phishing
+imita uma entidade confiável para induzir o usuário a entregar credenciais,
+efetuar pagamentos ou praticar outras ações sob engano. Entre os impactos
+possíveis estão tomada de contas, fraude,
+vazamento de dados e trabalho adicional na resposta a incidentes.
+
+Os atributos de URLs e páginas podem ajudar a ordenar suspeitas para um SOC
+(Centro de Operações de Segurança). Na triagem, perder um phishing expõe o
+colaborador, enquanto um alerta sobre link legítimo ocupa tempo do analista ou
+interrompe o trabalho. Essa relação motiva medir ambos os erros. A aplicação
+estudada é defensiva e o projeto começa pela análise de uma base pública.
+
 ## Marcos negociais
-???+ abstract "Fase 1: Preparação do ambiente"
-    - [ ] Criar repositório gitlab
-    - [ ] Instalar ferramentas do projeto
-    
 
-???+ abstract "Fase 2: Entendimento de negócio"
-    - [ ] Elaborar projeto inicial
-    - [ ] Produzir relatório mineração dos dados
+O **objetivo geral** é estudar a viabilidade de detectar phishing por
+aprendizado de máquina e usar os resultados para apoiar a priorização e a
+conscientização em segurança. A unidade de análise é uma URL e sua página
+associada.
 
-???+ abstract "Fase 3: Entendimento dos dados"    
-    - [ ] Gerar conjunto de dados
-    - [ ] Produzir relatório qualidade dos dados
-    - [ ] Realizar descrição dos dados
-    - [ ] Realizar análise exploratória
-    - [ ] Produzir relatório do entendimento dos dados
+| Pergunta de negócio | Objetivo específico | Fases e marcos |
+|---|---|---|
+| Quais características separam sites legítimos de phishing? | Identificar diferenças observáveis nas classes e avaliar seu poder discriminante. | Parte 1 descreve e prepara os dados. Parte 2 mede a classificação. |
+| Quais famílias ou padrões de campanha podem ser identificados? | Descobrir grupos com perfis interpretáveis para orientar a investigação. | Parte 1 prepara atributos para uso sem rótulos. Parte 3 explora os padrões. |
+| Quais marcas são mais imitadas ao longo do tempo? | Medir a frequência de marcas por janela temporal com cobertura declarada. | Parte 1 identifica a fonte complementar. Parte 4 avalia a cobertura e faz a análise. |
 
-???+ abstract "Fase 4: Preparação dos dados"
-    - [ ] Gerar script de limpeza dos dados
-    - [ ] Gerar conjunto de dados processado
-    - [ ] Produzir relatório preparação dos dados
+As evidências e metas esperadas estão nos [critérios de sucesso](criterios-sucesso.md).
+O [status do projeto](status.md) indica a situação dos marcos.
 
-???+ abstract "Fase 5: Modelagem"
-    - [ ] Gerar desenho do experimento da modelagem
-    - [ ] Gerar script da modelagem
-    - [ ] Produzir relatório com os resultados
+## Canvas
 
-???+ abstract "Fase 6: Avaliação"
-    - [ ] Produzir relatório da avaliação dos resultados
-    - [ ] Produzir relatório das próximas etapas
-
-???+ abstract "Fase 7: Implementação"
-    - [ ] Gerar desenho da implementação
-    - [ ] Desenvolver script da implementação
-    - [ ] Produzir relatório de monitoramento e manutenção dos modelos
-    - [ ] Produzir relatório final contendo todas as fases anteriores
+| Campo | Definição |
+|---|---|
+| Problema | A triagem por listas de bloqueio pode deixar passar links novos. A revisão manual de todos os links custa tempo. |
+| Beneficiários | Analistas do SOC e de resposta a incidentes, equipe de conscientização e colaboradores que recebem links. São papéis do cenário acadêmico. |
+| Decisão apoiada | Priorizar links para revisão, inspecionar padrões recorrentes e ajustar ações de conscientização por marca e período. |
+| Unidade de análise | Uma URL e as características da página associada. |
+| Insumos | UCI 967 para URLs rotuladas, UCI 327 para sinais ordinais e PhishTank *online-valid* para o recorte de tempo e marcas. |
+| Método | CRISP-DM com avaliação quantitativa, trilha de origem e controle de vazamento. |
+| Entregas | EDA e dados preparados, experimentos de classificação, perfis exploratórios, análise temporal e integração. |
+| Sucesso | Execução reproduzível e verificação por objetivo. Para o classificador, comparar precisão e cobertura do phishing sob carga de alertas mensurável. |
+| Limites | Cobertura da fonte, atributos derivados ou dependentes da página, ausência de tempo de captura na UCI 967 e possíveis vieses de amostragem. |
 
 ## Avaliar a situação
-A avaliação da situação de um projeto de ciência de dados é crucial para garantir o sucesso do projeto e maximizar o retorno sobre o investimento. Aqui estão algumas razões pelas quais é importante avaliar a situação de um projeto de ciência de dados:
-
-- Recursos
-- Requisitos do projeto
-- Riscos
-- Análise custo-benefício
-
-Em resumo, a avaliação da situação de um projeto de ciência de dados é uma etapa crítica no processo de tomada de decisão e pode ajudar a maximizar o sucesso e o retorno sobre o investimento. Por isso, é importante dedicar tempo e esforços adequados para avaliar a situação do projeto antes de iniciá-lo.
 
 ### Recursos
-Os recursos de um projeto de ciência de dados incluem uma combinação de recursos humanos, tecnológicos e financeiros. Recursos humanos incluem equipes de especialistas em ciência de dados, tecnologia da informação e negócios, que trabalham juntos para garantir o sucesso do projeto. Recursos tecnológicos incluem softwares de análise de dados, armazenamento de dados, infraestrutura de computação em nuvem e ferramentas de visualização de dados. Recursos financeiros incluem orçamentos para compra de tecnologia, contratação de equipes e gastos operacionais. É importante alocar adequadamente estes recursos para garantir o sucesso do projeto e maximizar o retorno sobre o investimento.
 
-#### Equipe técnica
-Um time técnico é responsável por garantir a eficiência e a qualidade de projetos de tecnologia da informação. Composto por profissionais como analistas de negócios, analistas de requisitos, arquitetos de dados, engenheiros de dados, analistas de business intelligence e cientistas de dados, o time trabalha em conjunto para compreender as necessidades dos negócios, coletar e armazenar dados relevantes, e transformá-los em insights valiosos para a tomada de decisões. Eles são essenciais para garantir a eficiência e a eficácia dos projetos de tecnologia da informação e ajudam a garantir que as soluções sejam alinhadas às estratégias de negócios. Abaixo segue o time com os repectivos nomes e funções:
-
-|Nome|Cargo/ Função|E-mail|
-|:---|:------------|:-----|
-|Membro da equipe 1|Analista de Negócios|membro1@exemplo.com|
-|Membro da equipe 2|Analista de Requisitos|membro2@exemplo.com|
-|Membro da equipe 3|Arquiteto de Dados|membro3@exemplo.com|
-|Membro da equipe 4|Engenheiro de Dados|membro4@exemplo.com|
-|Membro da equipe 5|Analista de Business Intelligence|membro5@exemplo.com|
-|Membro da equipe 6|Analista de Business Intelligence|membro6@exemplo.com|
-|Membro da equipe 7|Cientista de Dados|membro7@exemplo.com|
-
-#### Esecialistas de negócio
-Especialistas de negócios são indivíduos altamente qualificados que têm um conhecimento profundo da indústria e das operações de negócios da área. Eles trabalham em colaboração com equipes de tecnologia de dados para identificar oportunidades de melhoria em processos e tomar decisões informadas com base em dados. Eles também ajudam a definir objetivos e métricas claras para o projeto de dados, garantindo que ele esteja alinhado à estratégia de negócios geral da área. A presença de especialistas de negócios é crucial em projetos de dados, pois eles ajudam a garantir que os resultados sejam valiosos e relevantes para a empresa. Abaixo segue o time de especialistas para esse projeto:
-
-<span style="color:red">**Adicione um texto**</span>
-
-|Nome    |Cargo/ Função|E-mail|
-|:-------|:------------|:-----|
-|Especialista de negócio 1| Função 1| email@exemplo.com|
-|Especialista de negócio 2| Função 2| email@exemplo.com|
-|Especialista de negócio 3| Função 3| email@exemplo.com|
-
-#### Equipe de infraestrutura
-A equipe de infraestrutura é responsável por fornecer a base tecnológica necessária para o sucesso de um projeto de ciência de dados. Eles gerenciam os recursos de computação, armazenamento e rede para suportar a coleta, processamento e análise de grandes quantidades de dados. Além disso, eles também fornecem segurança e backup dos dados, garantindo que eles estejam protegidos contra possíveis falhas ou ameaças. A equipe de infraestrutura é uma parte crucial do projeto de ciência de dados, pois sem uma infraestrutura robusta e confiável, a equipe de ciência de dados não poderá realizar suas tarefas e entregar resultados significativos.
-
-|Nome    |Cargo/ Função|E-mail|
-|:-------|:------------|:-----|
-|Membro da infraestrutura 1| Líder infraestrutura| infra1@exemplo.com|
-|Membro da infraestrutura 2| Infraestrutura | infra2@exemplo.com|
-|Membro da infraestrutura 3| Devops | infra3@exemplo.com|
-
-#### Recursos financeiros
-<span style="color:red">**Adicione um texto**</span>
+A execução da Parte 1 usa o ambiente Python local, espaço para o ZIP e os
+artefatos gerados, acesso à fonte oficial para a ingestão e quatro integrantes
+com entregas sequenciais. O cenário é acadêmico, com orçamento e equipe
+operacional de SOC ainda a definir em qualquer avaliação de adoção.
 
 ### Requisitos do projeto
-A análise de requisitos é uma etapa iterativa e pode exigir várias revisões para garantir que todos os requisitos sejam cobertos e validados pelos stakeholders. Além disso, é importante manter uma comunicação clara e frequente com todas as partes interessadas para garantir que todos os requisitos sejam identificados e considerados no projeto.
 
-#### Necessidades de negócio
-<span style="color:red">**Adicione um texto**</span>
-
-#### Requisitos funcionais
-<span style="color:red">**Adicione um texto**</span>
-
-#### Requisitos técnicos
-No que tange ao campo ciência de dados dentro de projetos que envolvem essa área, almeja-se extrair insights significativos sobre os dados do projeto, para os interessados das áreas de negócio, utilizando-se uma abordagem multidisciplinar que combina princípios e práticas das áreas de matemática, estatística, inteligência artificial e engenharia da computação.
-
-|Ferramenta            | Descrição                            |
-|:---------------------|:--------------------------------     |
-|:simple-github: Gitlab|Gerenciar o controle de versões.      |
-|:simple-uv: uv|Para gerenciamento de libs do projeto.|
-|:simple-python: uv python|Controle de versões do python.        |
-|:simple-jupyter:Jupyter notebook|Ambiente para escrever os scripts necessários.|
-|:fontawesome-solid-list-check: Python|Realizar as atividades de ETL, análise exploratória dos dados e construção de modelos preditivos, bem como atividades relacionadas.|
-|:material-bookshelf: Bibliotecas|Pandas, numpy Scrapy, Selenium, requests, scikit-learn, Matplotlib, Seaborn, Plotly, Folium.|
-
-#### Requisitos de dados
-<span style="color:red">**Adicione um texto**</span>
+- **Necessidade de negócio.** Descrever sinais e padrões de modo que um analista
+  possa revisar o significado e as limitações.
+- **Requisito funcional.** Reproduzir a coleta e a análise inicial e documentar
+  como obter novamente as entradas das etapas seguintes.
+- **Requisito técnico.** Verificar versão e integridade da fonte, registrar
+  tratamentos, isolar identificadores da matriz de atributos e preservar o
+  teste até a avaliação supervisionada.
+- **Requisito de dados.** Manter a semântica dos rótulos. Requerer campos de
+  tempo e marca para a análise temporal e registrar a cobertura da fonte.
 
 ### Riscos
-Os projetos de ciência de dados apresentam alguns riscos que devem ser considerados e gerenciados para garantir o sucesso do projeto. Alguns dos riscos mais comuns incluem:
 
-- Qualidade dos dados: A qualidade dos dados é uma preocupação crítica na ciência de dados, pois dados ruins podem levar a resultados errados ou imprecisos.
-- Complexidade do projeto: Projetos de ciência de dados podem ser complexos e exigir recursos avançados, o que pode levar a problemas de escalabilidade e desafios técnicos.
-- Segurança dos dados: É importante proteger os dados sensíveis e garantir a privacidade dos indivíduos, o que pode ser desafiador em projetos de ciência de dados.
-- Falha de adesão ao projeto: O fracasso na adesão ao projeto pode resultar em baixa qualidade dos dados, atrasos no cronograma e custos excessivos.
-- Inconsistência de dados: Diferentes fontes de dados podem fornecer informações inconsistentes, o que pode levar a resultados imprecisos ou equivocados.
-
-É importante identificar e gerenciar estes riscos com antecedência para garantir o sucesso do projeto de ciência de dados.
+| Risco | Impacto e ação |
+|---|---|
+| Repetição de domínio entre partições | Pode inflar o desempenho. A separação por domínio registrável controla esse tipo de repetição. |
+| Atributo calculado com informação que só existe depois da previsão | Pode inflar as métricas ou impedir uso no momento da triagem. A análise distingue origem, disponibilidade e possíveis proxies de classe. |
+| Viés de seleção e ausência de tempo na UCI 967 | As classes e os domínios refletem a seleção da UCI. A avaliação temporal requer fonte com datas e a aplicabilidade operacional exige uma amostra representativa da fila do SOC. |
+| Distribuição restrita do PhishTank | O recorte reúne phishing verificado e online. Um histórico exige coleta compatível com os termos e documentação da cobertura. |
+| Conteúdo malicioso e privacidade | URLs e títulos são tratados como dados locais. Resultados agregados evitam expor endereços ou parâmetros desnecessários. |
+| Confundir perfis com campanhas atribuídas | Sem confirmação independente, perfis são hipóteses de trabalho para investigação. |
 
 ### Análise custo-benefício
-<span style="color:red">**Adicione um texto**</span>
+
+O possível ganho é concentrar a revisão humana nos alertas mais relevantes.
+O custo inclui coleta, manutenção, computação, revisão de falsos positivos e
+tratamento de links maliciosos perdidos. Um teste com fluxo representativo e
+uma estimativa do volume de alertas seriam necessários para quantificar o
+impacto operacional. A Parte 1 mede qualidade e comparabilidade dos insumos.
 
 ## Mineração de dados
-<span style="color:red">**Adicione um texto**</span>
 
-Após as transformações, os dados são armazenados no Data Warehouse corporativo para que outros profissionais envolvidos no projeto possam consumir os dados e atuar nas respectivas especialidades:
-
-- Business intelligence
-- Analytics
-- Ciência de dados
-- Governança dos dados
-
-Todo processo da coleta de dados é influenciado por questões éticas, como a privacidade e a segurança dos dados. A área de governança de dados tem o foco em garantir que sejam cumpridas as leis e regulamentos aplicáveis, incluindo a proteção de dados pessoais, e que os dados coletados sejam usados ​​de maneira responsável e respeitosa.
-
-Em resumo, essa é uma etapa crítica no processo de mineração de dados e requer planejamento cuidadoso e atenção aos detalhes para garantir resultados precisos e confiáveis. Os especialistas do negócio devem selecionar cuidadosamente as fontes de dados e garantir que as práticas de coleta de dados sejam éticas e adequadas às leis e regulamentos aplicáveis.
+A primeira parte estuda distribuições e associações dos sinais de URL e página.
+A segunda formula a triagem como classificação binária com phishing como
+evento de interesse. A terceira procura perfis a partir dos atributos e
+recupera os rótulos apenas na avaliação posterior. A quarta estuda frequência de
+marcas e variação temporal quando a cobertura da fonte permitir. O cenário e
+as perguntas vêm do tema **Phishing e URLs maliciosas**, nas páginas 9 e 10 de
+*Os 20 temas de DevSecOps*.
