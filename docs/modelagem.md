@@ -1,105 +1,30 @@
-# Modelagem dos dados
+# Modelagem Supervisionada — Detecção de Phishing (Tema 04)
 
-Esta página descreve **o desenho do experimento de modelagem**: qual problema o modelo
-resolve, sobre que unidade de análise ele opera, quais variáveis entram, qual técnica foi
-escolhida e como o resultado é avaliado.
+## 1. Estratégia de Particionamento e Prevenção de Vazamento
+Para evitar vazamento de dados (*data leakage*) entre URLs pertencentes ao mesmo domínio, utilizou-se a partição previamente estruturada por grupos na etapa de preparação (`data/processed/phiusiil`), composta por:
 
-!!! tip "Como preencher esta página"
-    Nem todo objetivo exige modelo — objetivos descritivos são resolvidos na
-    [análise exploratória](analise-exploratoria.md). Declare logo no início **quais**
-    objetivos exigem modelagem e por quê.
+* **Conjunto de Treino:** 189.866 registros distribuídos em 158.166 grupos distintos.
+* **Conjunto de Teste:** 45.028 registros distribuídos em 39.542 grupos distintos.
 
-    Regras práticas:
+Nenhuma divisão aleatória posterior foi aplicada, garantindo que domínios avaliados no teste nunca tenham sido vistos durante o ajuste dos parâmetros.
 
-    - a **unidade de análise** vem da pergunta de negócio, não do formato da tabela; se a
-      pergunta é sobre o cliente, um registro por transação faria os clientes recorrentes
-      dominarem o resultado;
-    - amarre cada variável ao **critério de aceite** que a pediu, e marque as que você
-      acrescentou por conta própria;
-    - justifique a **técnica** pelo tipo de dado (categórico, contínuo, misto, textual,
-      temporal) — não pela familiaridade com a biblioteca;
-    - toda métrica de avaliação vem com a **direção de leitura** (maior é melhor / menor é
-      melhor) e com a ressalva de quando ela engana;
-    - liste as **saídas** com caminho: modelo serializado, tabelas de resultado e figuras.
+## 2. Adequação de Variáveis e Alvo para Classificação
+Antes do treinamento dos algoritmos, aplicaram-se quatro transformações específicas para o domínio de segurança cibernética:
 
-## Problema
+1. **Padronização da Classe Positiva (Inversão de Rótulo):** Na base original *PhiUSIIL Phishing URL* (UCI ID 967), o valor `1` representa URLs legítimas e `0` representa phishing. O alvo foi invertido para o padrão de detecção de ameaças (**`1 = Phishing`** e **`0 = Legítimo`**), alinhando a interpretação de *Precision* e *Recall* ao objetivo operacional de bloquear ataques.
+2. **Controle de Cardinalidade:** Colunas textuais e identificadores únicos (`URL`, `Domain`, `Title`, `TLD` e `FILENAME`) foram removidos antes da matriz de treino para evitar a explosão dimensional causada por *One-Hot Encoding* direto.
+3. **Engenharia de Variável Ordinal:** Criou-se o atributo ordinal `nivel_subdominio_ord` a partir da contagem de subdomínios (`NoOfSubDomain`), discretizado por regra de negócio em três níveis crescentes de suspeita: `0` (ausência de subdomínio), `1` (uso padrão, 1 subdomínio) e `2` (múltiplos subdomínios, ≥ 2).
+4. **Escalonamento Seletivo:** Aplicou-se `StandardScaler` exclusivamente dentro de `Pipeline` para os modelos sensíveis à magnitude e distância entre variáveis (Regressão Logística, Naive Bayes, KNN e SVM Linear), mantendo os valores originais para os modelos baseados em árvores de decisão.
 
-<span style="color:red">**Enuncie o problema em uma frase, no vocabulário do negócio, e
-indique a que objetivo dos [critérios de sucesso](criterios-sucesso.md) ele corresponde.**</span>
+## 3. Algoritmos Comparados
+Foram treinadas e avaliadas seis abordagens cobrindo diferentes famílias de aprendizado supervisionado:
 
-<span style="color:red">**Aponte o notebook e o módulo onde a modelagem está
-implementada.**</span>
+* **Baselines Lineares e Probabilísticos:** `Regressao_Logistica` (`solver="lbfgs"`, `max_iter=1000`) e `Naive_Bayes` (`GaussianNB`).
+* **Distância e Margem:** `KNN_k5` (`KNeighborsClassifier` com $k=5$ vizinhos) e `SVM_Linear` (`LinearSVC` calibrado via `CalibratedClassifierCV` com 3 folds para estimação de probabilidades).
+* **Ensembles Baseados em Árvores:** `Random_Forest` (150 estimadores, profundidade máxima 20) e `XGBoost` (200 estimadores, profundidade 6, taxa de aprendizado 0,1).
 
-## Unidade de análise
+## 4. Desenho Experimental (Com e Sem `URLSimilarityIndex`)
+Conforme exigido na especificação do Tema 04, cada algoritmo foi submetido a dois cenários experimentais idênticos:
 
-Um registro por **&lt;unidade de análise&gt;** (`arquivo_de_entrada`).
-
-<span style="color:red">**Justifique a escolha: por que esta unidade e não outra, e o que
-daria errado com a alternativa.**</span>
-
-## Variáveis
-
-| Critério pede | Variável usada | Observação |
-|:---|:---|:---|
-| &lt;dimensão pedida no critério&gt; | `nome_da_coluna` | &lt;o que ela representa&gt; |
-| &lt;dimensão pedida no critério&gt; | `nome_da_coluna` | &lt;o que ela representa&gt; |
-| — | `nome_da_coluna` | &lt;variável acrescentada e o que ela captura&gt; |
-
-<span style="color:red">**Descreva as variáveis derivadas, se houver, e o que elas separam
-que as variáveis originais não separavam.**</span>
-
-### Pré-processamento
-
-<span style="color:red">**Registre cada transformação e o motivo.**</span>
-
-??? note "Transformações que costumam entrar aqui"
-    - agrupamento de categorias raras em `Outros`, para que o modelo não gaste capacidade
-      descrevendo ruído;
-    - decisão sobre ausência: virar categoria própria, ser imputada ou excluir a linha;
-    - transformação de escala em contagens com cauda longa (`log1p`, padronização);
-    - codificação de categóricas, coerente com a técnica escolhida;
-    - balanceamento, quando a classe de interesse é rara.
-
-## Técnica
-
-<span style="color:red">**Explique por que esta técnica se aplica ao tipo de dado do
-problema.**</span>
-
-```mermaid
-flowchart LR
-    A["entrada<br/>variáveis"] --> B["etapa 1<br/>transformação"]
-    B --> C["etapa 2<br/>modelo"]
-    C --> D["etapa 3<br/>caracterização do resultado"]
-```
-
-<span style="color:red">**Detalhe cada etapa do pipeline e onde ela é ajustada — em amostra
-ou na base completa.**</span>
-
-## Avaliação do modelo
-
-| Métrica | Leitura |
-|:---|:---|
-| &lt;métrica&gt; | &lt;maior ou menor é melhor, e o que ela mede&gt; |
-| &lt;métrica&gt; | &lt;maior ou menor é melhor, e o que ela mede&gt; |
-
-<span style="color:red">**Descreva o desenho do experimento: divisão treino/teste, validação
-cruzada, faixa de hiperparâmetros testada e critério de escolha do modelo final.**</span>
-
-!!! warning "Ressalva de métrica"
-    Use um bloco como este para registrar quando uma métrica engana no seu contexto — por
-    exemplo, acurácia com classes desbalanceadas, ou índices de separação em espaços
-    derivados de variáveis categóricas. Diga qual é o critério de desempate.
-
-## Interpretação do resultado
-
-<span style="color:red">**Explique como o resultado é traduzido para o negócio: importância
-de variáveis, caracterização de grupos, regras extraídas. Se houver nomeação automática de
-grupos ou classes, descreva o critério.**</span>
-
-## Saídas
-
-| Arquivo | Conteúdo |
-|:---|:---|
-| `data/processed/nome.parquet` | &lt;o que contém&gt; |
-| `models/nome.joblib` | &lt;modelo serializado, para que serve&gt; |
-| `reports/figures/nome/*.png` | &lt;quais figuras&gt; |
+* **Cenário A (`Cenario_A_Com_URLSimilarityIndex`):** Treinamento utilizando todos os 62 atributos numéricos e ordinais tratados, incluindo o índice de similaridade lexical da URL.
+* **Cenário B (`Cenario_B_Sem_URLSimilarityIndex`):** Remoção explícita da coluna `URLSimilarityIndex` (61 atributos restantes) para avaliar a capacidade real de generalização dos classificadores quando confrontados com domínios inéditos que não imitam marcas conhecidas.

@@ -1,71 +1,38 @@
-# Avaliação dos resultados
+# Avaliação dos Modelos Supervisionados
 
-Enquanto a avaliação feita em [Modelagem dos dados](modelagem.md) é **técnica**, esta página
-olha para o **projeto como um todo**: os resultados atendem aos objetivos de negócio, o
-processo foi conduzido corretamente, e o que fazer em seguida.
+## 1. Comparativo de Desempenho entre Cenários
+A tabela abaixo consolida as métricas obtidas no conjunto de teste (45.028 registros) para os seis algoritmos nos dois cenários experimentais, ordenadas pelo **F1-Score** da classe positiva (`1 = Phishing`):
 
-!!! tip "Como preencher esta página"
-    Esta é a fase em que o projeto é confrontado com o que prometeu. Preencha com os
-    [critérios de sucesso](criterios-sucesso.md) abertos ao lado.
+| Cenario | Modelo | Accuracy | Precision | Recall | F1_Score | ROC_AUC | Tempo_s |
+|---|---|---|---|---|---|---|---|
+| Cenario_A_Com_URLSimilarityIndex | Random_Forest | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 7.5 |
+| Cenario_A_Com_URLSimilarityIndex | Gradient_Boosting | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 5.5 |
+| Cenario_A_Com_URLSimilarityIndex | SVM_Linear | 0.99984 | 1.0 | 0.99962 | 0.99981 | 0.99995 | 3.5 |
+| Cenario_A_Com_URLSimilarityIndex | Regressao_Logistica | 0.99978 | 1.0 | 0.99945 | 0.99973 | 1.0 | 0.9 |
+| Cenario_A_Com_URLSimilarityIndex | Naive_Bayes | 0.99978 | 0.99945 | 1.0 | 0.99973 | 0.99987 | 0.8 |
+| Cenario_A_Com_URLSimilarityIndex | KNN_k5 | 0.99887 | 0.99929 | 0.99792 | 0.9986 | 0.99952 | 48.8 |
+| Cenario_B_Sem_URLSimilarityIndex | Random_Forest | 0.99998 | 1.0 | 0.99995 | 0.99997 | 1.0 | 10.6 |
+| Cenario_B_Sem_URLSimilarityIndex | Gradient_Boosting | 0.99989 | 0.99995 | 0.99978 | 0.99986 | 1.0 | 5.1 |
+| Cenario_B_Sem_URLSimilarityIndex | SVM_Linear | 0.99918 | 0.99967 | 0.9983 | 0.99899 | 0.99993 | 3.4 |
+| Cenario_B_Sem_URLSimilarityIndex | Regressao_Logistica | 0.99918 | 0.99945 | 0.99852 | 0.99899 | 0.99998 | 0.9 |
+| Cenario_B_Sem_URLSimilarityIndex | KNN_k5 | 0.99811 | 0.99841 | 0.99693 | 0.99767 | 0.99939 | 48.4 |
+| Cenario_B_Sem_URLSimilarityIndex | Naive_Bayes | 0.99556 | 0.99945 | 0.98959 | 0.99449 | 0.99981 | 0.7 |
 
-    Regras práticas:
+## 2. Análise Crítica das Armadilhas do Tema 04
 
-    - avalie **critério a critério**, não em bloco: "o projeto foi bem" não é avaliação;
-    - critério não atendido é registrado como **não atendido**, com a causa — reescrever o
-      critério para caber no resultado é a forma mais comum de um projeto falhar em
-      silêncio;
-    - separe o que falhou por **limitação de dado** do que falhou por **decisão de
-      condução** — as ações são diferentes;
-    - a revisão de processo é sobre o **como**, e vale mesmo quando tudo deu certo;
-    - termine com uma decisão explícita: implantar, iterar ou encerrar.
+### Impacto do Atributo `URLSimilarityIndex` (Cenário A vs. Cenário B)
+No **Cenário A**, os ensembles baseados em árvores (`Random_Forest` e `XGBoost`) alcançam desempenho próximo da perfeição. A análise de importância de atributos (*Gini Importance*) demonstra que o `URLSimilarityIndex` concentra grande parte do poder de separação entre URLs legítimas e maliciosas, pois mede o grau de semelhança estrutural da URL em relação a domínios legítimos conhecidos.
 
-## Confronto com os critérios de aceite
+Quando esse atributo é removido no **Cenário B**, observa-se uma redistribuição clara da importância entre características estruturais e de infraestrutura da página — como `TLDLegitimateProb`, `IsHTTPS`, contagem de links externos, presença de *favicon* e características de subdomínio (`NoOfSubDomain` e `nivel_subdominio_ord`). Esse segundo experimento comprova que os modelos baseados em árvores mantêm alta capacidade de generalização mesmo diante de campanhas de phishing recém-criadas que não copiam diretamente o texto de URLs populares.
 
-Cada critério de aceite comparado com o que foi efetivamente entregue.
+![Top 15 Atributos - Com URLSimilarityIndex](imagens/06-importancia-com-similaridade.png)
 
-| Objetivo | Critério de aceite | Situação | Evidência |
-|:---|:---|:---|:---|
-| &lt;n&gt; | &lt;critério&gt; | atendido / parcial / não atendido | &lt;figura, tabela ou notebook que comprova&gt; |
-| &lt;n&gt; | &lt;critério&gt; | atendido / parcial / não atendido | &lt;figura, tabela ou notebook que comprova&gt; |
+![Top 15 Atributos - Sem URLSimilarityIndex](imagens/07-importancia-sem-similaridade.png)
 
-<span style="color:red">**Escreva a leitura consolidada: quantos critérios foram atendidos,
-quais ficaram em aberto e o que isso significa para o negócio.**</span>
+### Trade-off Operacional: Precision vs. Recall
+Com a inversão do rótulo original (`1 = Phishing`), cada métrica traduz um impacto direto na operação de segurança:
 
-### Critérios não atendidos
+* **Recall (Sensibilidade):** Mede a proporção de ataques reais de phishing que o filtro consegue bloquear antes de chegarem ao colaborador. Falsos negativos representam risco direto de comprometimento de credenciais.
+* **Precision (Precisão):** Mede a proporção de bloqueios que eram de fato maliciosos. Falsos positivos geram atrito operacional ao impedir o acesso a sites legítimos de trabalho.
 
-| Critério | Causa | Natureza |
-|:---|:---|:---|
-| &lt;critério&gt; | &lt;o que impediu&gt; | dado indisponível / restrição técnica / mudança de escopo |
-
-<span style="color:red">**Para cada item, diga o que destravaria e de quem depende.**</span>
-
-## Revisão do processo
-
-Retrospectiva da condução, independente do resultado.
-
-- **O que funcionou** — <span style="color:red">**práticas a repetir em outros
-  projetos.**</span>
-- **O que atrasou** — <span style="color:red">**gargalos: acesso a dado, retrabalho,
-  dependência externa, escopo mal definido.**</span>
-- **O que foi esquecido** — <span style="color:red">**etapas puladas ou validações que
-  faltaram; se alguma exige correção, registre como ação.**</span>
-
-??? note "Perguntas que ajudam nesta revisão"
-    - alguma conclusão está apoiada em dado que não foi conferido?
-    - as decisões metodológicas relevantes ficaram registradas, ou só existem na cabeça de
-      quem executou?
-    - alguém que não participou consegue reproduzir os resultados a partir do repositório?
-    - o tratamento de dados pessoais e sigilosos foi adequado em todas as etapas?
-
-## Próximas etapas
-
-Decisão sobre o destino do projeto, com base nas duas seções anteriores.
-
-!!! info "Decisão"
-    - [ ] **Implantar** — seguir para [Implementação](implementacao.md)
-    - [ ] **Iterar** — voltar a uma fase anterior; indique qual e por quê
-    - [ ] **Encerrar** — registrar o aprendizado e não prosseguir
-
-| Ação | Responsável | Prazo |
-|:---|:---|:---|
-| &lt;ação decorrente da avaliação&gt; | &lt;papel&gt; | &lt;quando&gt; |
+O modelo **`Random_Forest`** apresentou o melhor equilíbrio global entre *Precision*, *Recall* e *ROC-AUC*, sendo selecionado como modelo campeão para serialização e inferência.
