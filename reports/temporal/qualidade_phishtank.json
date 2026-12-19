@@ -1,0 +1,44 @@
+{
+  "snapshot": {
+    "requested_at_utc": "2026-12-19T21:24:24+00:00",
+    "sha256": "c8af86acc169fa30c4bdf05d50827b9a98b0ca2bad93f2eb6b399815950555e8",
+    "bytes": 7983606,
+    "mode": "cópia local obtida pelo usuário no endereço oficial",
+    "last_modified": null,
+    "source": "https://data.phishtank.com/data/online-valid.csv"
+  },
+  "rows": 41567,
+  "distinct_phish_id": 41567,
+  "duplicate_phish_id_extra": 0,
+  "duplicate_url_extra": 2,
+  "missing": {
+    "phish_id": 0,
+    "url": 0,
+    "phish_detail_url": 0,
+    "submission_time": 0,
+    "verified": 0,
+    "verification_time": 0,
+    "online": 0,
+    "target": 0
+  },
+  "submission_time": {
+    "min": "2013-05-28T15:59:31+00:00",
+    "max": "2026-12-19T19:49:19+00:00"
+  },
+  "verification_time": {
+    "min": "2013-05-28T22:13:12+00:00",
+    "max": "2026-12-19T20:11:49+00:00"
+  },
+  "verified_values": {
+    "yes": 41567
+  },
+  "online_values": {
+    "yes": 41567
+  },
+  "target_informed": 3781,
+  "target_informed_fraction": 0.09096158009959823,
+  "target_other": 37786,
+  "target_missing": 0,
+  "distinct_targets": 83,
+  "verification_before_submission": 0
+}
