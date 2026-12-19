@@ -1,97 +1,101 @@
-# <Título do projeto>
+# Detecção de Phishing utilizando Machine Learning aplicado à Segurança da Informação
 
-Insira aqui uma introdução para que o leitor entenda o contexto e os problemas identificados. Tente apresentar uma justificativa para o projeto. É desejável que também se insira um [graphical abstract](https://www.elsevier.com/authors/tools-and-resources/visual-abstract).
+Colaboradores recebem diariamente links por e-mail e outros canais. Filtros
+baseados em listas de bloqueio dependem de registros conhecidos e podem deixar
+passar ameaças novas. Este projeto acadêmico usa dados públicos rotulados para
+investigar sinais de phishing em URLs e páginas web e preparar experimentos
+voltados à triagem defensiva em um SOC (Centro de Operações de Segurança).
 
 ## Objetivos e resultados chave
 
-Em termos simples, os "Objetivos" se relacionam com a meta do projeto, e os "Resultados-Chave" expressam como essa meta será alcançada. Os Objetivos e resultados chave devem ser definidos no início de um projeto. A ideia é escolher uma métrica associada a um projeto e defini-la como o objetivo. Isso mostra a meta que você deseja alcançar. Em seguida, os resultados-chave são definidos para mostrar como atingir o objetivo. Os resultados principais são mensuráveis ​​e geralmente limitados a três a cinco por objetivo.
+| Objetivo de negócio | Resultado verificável | Parte |
+|---|---|---|
+| Identificar características que separam sites legítimos de phishing | Obter uma base auditável, descrever diferenças no treino e medir a detecção em domínios separados, com e sem `URLSimilarityIndex`. | 1 e 2 |
+| Identificar famílias ou padrões de campanha | Descrever perfis que possam ser revisados por analistas, com validação dos achados após o agrupamento. | 3 |
+| Identificar as marcas mais imitadas ao longo do tempo | Produzir um ranking por período com cobertura e limitações explícitas. | 4 |
 
-Em síntese, os objetivos estão ligados as entregas e os resultados chave aos passos que precisam se seguir para conseguir alcançar os resultados.
-Exemplo de objetivos e resultados chave aplicados a projetos de ciência de dados.
-
- - Realizar uma análise exploratória de dados de <conjunto de dados>
-    - Indentificar variáveis, descrevê-las e definir os tipos de dados
-    - Realizar transformação de variáveis (codificação)
-    - Tratar de valores faltantes e valores discrepantes
-    - ...
- - Criar modelo de detecção de fakenews
-    - Realizar transformação de dados textuais utilizando o tf-idf
-    - ...
- - ...
+Os [critérios de sucesso](docs/criterios-sucesso.md) definem as evidências
+esperadas. O [status do projeto](docs/status.md) registra os resultados
+verificados e as pendências.
 
 ## Conteúdo
 
-Utilize esta seção para descrever o que cada notebook faz. Se tiver gerado algum relatório, também utilize essa seção para descrevêlo. Isso facilitará a leitura.
+| Artefato | Finalidade |
+|---|---|
+| [Notebook do objetivo 1](notebooks/01-obj1-caracteristicas-phishing.ipynb) | Explorar as características de URLs no treino com tabelas e figuras reproduzíveis. |
+| [Documentação CRISP-DM](docs/index.md) | Acompanhar o negócio, as fontes, a qualidade, a EDA e o contrato de dados. |
+| [Dicionário de dados](references/dicionario-de-dados.md) | Consultar tipos, origem, uso na preparação e riscos metodológicos de cada campo. |
+| `reports/figures/` | Consultar as figuras geradas pelo notebook. |
+| `data/processed/phiusiil/` | Consultar as partições e o relatório de qualidade. |
+| `data/processed/eda/` | Consultar as tabelas que servem de base às figuras. |
+
+As URLs da base devem ser tratadas como texto. Os comandos de coleta consultam a
+fonte oficial dos arquivos de dados. As análises trabalham com os arquivos
+locais.
 
 ## Utilização
 
-Descreva aqui quais os passos necessários (dependências externas, comandos, etc.) para replicar o seu projeto. Instalação de dependências necessárias, criação de ambientes virtuais, etc. Este modelo é baseado em um projeto utilizando o [uv](https://docs.astral.sh/uv/) como gerenciador de dependências e ambientes virtuais. Você pode utilizar o `conda`, ambientes virtuais genéricos do Python ou até mesmo containers do docker. Mas tente fazer algo que seja facilmente reprodutível.
-
-Passos básicos com o `uv`:
+Use o terminal na raiz do repositório local. O [uv](https://docs.astral.sh/uv/)
+usa a versão do Python definida em [`.python-version`](.python-version) e as
+dependências registradas em [`uv.lock`](uv.lock).
 
 ```bash
-# Instalar o uv (caso ainda não tenha)
-# https://docs.astral.sh/uv/getting-started/installation/
-
-# Criar o ambiente virtual e instalar todas as dependências (usa o uv.lock)
-uv sync
-
-# Instalar os hooks de pre-commit (ruff + nbstripout)
+uv sync --locked
 uv run pre-commit install
-
-# Listar as tarefas disponíveis do projeto
 uv run invoke --list
-
-# Exemplos de tarefas
-uv run invoke lab     # Abre o JupyterLab
-uv run invoke app     # Executa a aplicação Streamlit
-uv run invoke docs    # Serve a documentação localmente
-uv run invoke lint    # Verifica o código com o ruff
-uv run invoke test    # Executa os testes com o pytest
-
-# Adicionar uma nova dependência
-uv add <pacote>
-
-# Adicionar uma dependência de desenvolvimento ou de documentação
-uv add --group dev <pacote>
-uv add --group docs <pacote>
+uv run invoke ingestao preparacao notebooks
+uv run invoke lint test build
 ```
 
-A versão do Python utilizada está fixada em [`.python-version`](.python-version); o `uv` instala e usa essa versão automaticamente.
+`ingestao` obtém o snapshot principal da UCI, `preparacao` valida e produz as
+partições e `notebooks` executa a EDA e atualiza os agregados. O build gera a
+documentação estática em `site/`. Para estudar o notebook no JupyterLab ou servir
+a documentação localmente, use o comando correspondente.
+
+```bash
+uv run invoke lab
+uv run invoke docs
+```
+
+A [preparação dos dados](docs/preparacao.md) descreve o uso das saídas pelas
+próximas partes.
 
 ## Desenvolvedores
- - [Contribuidor 1](http://github.com/contribuidor_1)
- - [Contribuidor 2](http://github.com/contribuidor_2)
+
+| Integrante | Responsabilidade | Identificação |
+|---|---|---|
+| 1 | Entendimento do negócio, coleta, EDA e preparação dos dados | Edson César |
+| 2 | Aprendizado supervisionado | Pendente de preenchimento pela equipe |
+| 3 | Aprendizado não supervisionado | Pendente de preenchimento pela equipe |
+| 4 | Análise temporal, integração e finalização | Pendente de preenchimento pela equipe |
+
+O template é creditado a Aislan Freitas no [`pyproject.toml`](pyproject.toml).
 
 ## Organização de diretórios
 
-> **Nota**: essa seção é somente para entendimento do usuário do template. Por favor removê-la quando for atualizar este `README.md`
-
-```
+```text
 .
 ├── .github/                # Templates de issues/PRs e CODEOWNERS
-├── data/                   # Diretório contendo todos os arquivos de dados (Geralmente está no git ignore ou git LFS)
-│   ├── external/           # Arquivos de dados de fontes externas
-│   ├── processed/          # Arquivos de dados processados
-│   └── raw/                # Arquivos de dados originais, imutáveis
-├── docs/                   # Documentação do projeto publicada com o MkDocs
-├── models/                 # Modelos treinados e serializados, predições ou resumos de modelos
-├── notebooks/              # Diretório contendo todos os notebooks utilizados nos passos
-├── references/             # Dicionários de dados, manuais e todo o material exploratório
-├── reports/                # Análises geradas como html, latex, etc
-│   └── figures/            # Imagens utilizadas nas análises
-├── src/                    # Código fonte utilizado nesse projeto
-│   ├── data/               # Classes e funções utilizadas para download e processamento de dados
-│   ├── deployment/         # Classes e funções utilizadas para implantação do modelo
-│   └── model/              # Classes e funções utilizadas para modelagem
-├── tests/                  # Testes automatizados executados com o pytest
-├── .pre-commit-config.yaml # Hooks de qualidade executados antes de cada commit (ruff, nbstripout)
-├── .python-version         # Versão do Python utilizada pelo uv para criar o ambiente
+├── data/
+│   ├── external/           # Bases complementares
+│   ├── processed/          # Dados tratados, partições e agregados
+│   └── raw/                # Snapshot original imutável
+├── docs/                   # Documentação CRISP-DM com MkDocs
+├── models/                 # Artefatos de modelagem das partes seguintes
+├── notebooks/              # Cadernos no formato NN-objN-nome.ipynb
+├── references/             # Dicionário de dados, referências e materiais de estudo
+├── reports/
+│   └── figures/            # Figuras das análises
+├── src/
+│   ├── data/               # Ingestão, preparação e rotinas reutilizadas pela EDA
+│   ├── deployment/         # Integração e implantação
+│   └── model/              # Modelagem
+├── tests/                  # Testes automatizados
+├── .pre-commit-config.yaml # Hooks de qualidade e remoção de outputs de notebooks
+├── .python-version         # Versão do interpretador
 ├── LICENSE                 # Licença do projeto
-├── mkdocs.yml              # Configuração do site de documentação
-├── pyproject.toml          # Arquivo de dependências para reprodução do projeto
-├── uv.lock                 # Arquivo com subdependências do projeto principal (lockfile do uv)
-├── README.md               # Informações gerais do projeto
-└── tasks.py                # Arquivo com funções para criação de tarefas utilizadas pelo invoke
-
+├── mkdocs.yml              # Configuração e navegação da documentação
+├── pyproject.toml          # Configuração do pacote e dependências diretas
+├── uv.lock                 # Versões resolvidas das dependências
+└── tasks.py                # Automação com Invoke
 ```

@@ -1,8 +1,7 @@
-site_name: Nome do projeto
-site_description: Descrição do projeto
-site_url: http://url_do_repositorio
-repo_url: http://url_do_repositorio
-repo_name: nome-do-repositorio
+site_name: Detecção de Phishing utilizando Machine Learning aplicado à Segurança da Informação
+site_description: Projeto acadêmico de detecção de phishing e análise de URLs com CRISP-DM
+repo_url: https://github.com/edsoncesarDev/aprendizado_de_maquina
+repo_name: edsoncesarDev/aprendizado_de_maquina
 
 nav:
   - Descrição do projeto: index.md
@@ -14,6 +13,7 @@ nav:
   - Análise exploratória: analise-exploratoria.md
   - Preparação dos dados: preparacao.md
   - Modelagem dos dados: modelagem.md
+  - Modelagem não supervisionada: modelagem-nao-supervisionada.md
   - Avaliação dos resultados: avaliacao.md
   - Implementação: implementacao.md
   - Status do projeto: status.md

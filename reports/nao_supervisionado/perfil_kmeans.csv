@@ -1,0 +1,3 @@
+grupo,tamanho,url_chars,url_host_chars,url_path_chars,url_query_chars,url_digits,url_letters,url_percent_signs,url_equal_signs,url_ampersands,url_host_is_ip
+0,230311,28.0,20.0,0.0,0.0,0.0,22.0,0.0,0.0,0.0,0.0
+1,4584,138.0,20.0,18.0,61.0,19.0,99.0,0.0,2.0,1.0,0.0
