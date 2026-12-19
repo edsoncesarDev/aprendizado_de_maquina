@@ -1,0 +1,5 @@
+esquema,caminho,registros,deteccao,fracao_registros
+http,com caminho,115,1.0,0.03315076390890746
+http,sem caminho,412,1.0,0.11876621504756414
+https,com caminho,1525,1.0,0.43960795618333814
+https,sem caminho,1417,0.9329569513055752,0.40847506486019025

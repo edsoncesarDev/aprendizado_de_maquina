@@ -1,0 +1,60 @@
+{
+  "snapshot_sha256": "c8af86acc169fa30c4bdf05d50827b9a98b0ca2bad93f2eb6b399815950555e8",
+  "janelas": [
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "registros_feed": 41567,
+  "urls_nao_interpretaveis": 20,
+  "registros_nas_janelas_interpretaveis": 3469,
+  "kmeans": {
+    "k": 2,
+    "tamanhos_phiusiil": {
+      "0": 230311,
+      "1": 4584
+    },
+    "grupo_urls_longas": 1,
+    "fracao_feed_grupo_urls_longas": 0.04871720957048141
+  },
+  "deteccao_janelas": {
+    "lexical_contrato": 0.97261458633612,
+    "sem_https_e_caminho": 0.7780340155664457,
+    "so_host": 0.5180167195157106
+  },
+  "limiares": {
+    "lexical_contrato": 0.1729774915506742,
+    "sem_https_e_caminho": 0.7566201828461698,
+    "so_host": 0.8032409133635199
+  },
+  "estrutura": {
+    "feed_fracao_https": 0.8480830210435284,
+    "feed_fracao_com_caminho": 0.4727587200922456,
+    "treino_phishing_fracao_https": 0.49420523729186533,
+    "treino_phishing_fracao_com_caminho": 0.27512897625858823,
+    "treino_legitimo_fracao_https": 1.0
+  },
+  "psi_mudanca": {
+    "treino completo": [
+      "url_chars",
+      "url_host_chars",
+      "url_path_chars",
+      "url_query_chars",
+      "url_digits",
+      "url_letters",
+      "url_equal_signs",
+      "url_tld"
+    ],
+    "treino só phishing": [
+      "url_host_chars",
+      "url_path_chars",
+      "url_scheme_is_https",
+      "url_tld",
+      "url_chars",
+      "url_letters"
+    ]
+  }
+}
