@@ -14,9 +14,11 @@ nav:
   - Preparação dos dados: preparacao.md
   - Modelagem dos dados: modelagem.md
   - Modelagem não supervisionada: modelagem-nao-supervisionada.md
+  - Análise temporal e integração: analise-temporal.md
   - Avaliação dos resultados: avaliacao.md
   - Implementação: implementacao.md
   - Status do projeto: status.md
+  - Apresentação final: apresentacoes/roteiro-final.md
 
 plugins:
   - search

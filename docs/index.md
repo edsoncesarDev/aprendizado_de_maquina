@@ -46,6 +46,9 @@ As perguntas orientam os [objetivos e critérios de aceite](criterios-sucesso.md
 | Versão | Descrição |
 |---|---|
 | Parte 1 | Adaptação da documentação ao tema Phishing e URLs maliciosas e definição das entregas por parte. |
+| Parte 2 | Classificação supervisionada com e sem `URLSimilarityIndex`, seis algoritmos e modelo serializado. |
+| Parte 3 | K-Means, Ward, DBSCAN (atributos e n-gramas) e PCA, com confronto posterior com os rótulos. |
+| Parte 4 | Snapshot do PhishTank, ranking de marcas por mês, classificador lexical com validação agrupada, integração com PSI, app Streamlit, avaliação do projeto e implementação. |
 
 ### Dados do solicitante
 
@@ -55,6 +58,15 @@ solicitante está pendente de preenchimento pela equipe.
 
 ### Dados da equipe técnica
 
-A equipe é formada por quatro integrantes. Edson César é responsável pela
-Parte 1. A [metodologia](metodologia.md#responsabilidades-e-entregas) detalha
-a divisão das responsabilidades.
+A equipe é formada por quatro integrantes:
+
+| Parte | Responsabilidade | Integrante |
+|---|---|---|
+| 1 | Entendimento do negócio, coleta, EDA e preparação dos dados | Edson César |
+| 2 | Aprendizado supervisionado | Arthur Teles |
+| 3 | Aprendizado não supervisionado | Endrew |
+| 4 | Análise temporal, integração, avaliação, implementação e finalização | Leonardo |
+
+A [metodologia](metodologia.md#responsabilidades-e-entregas) detalha a divisão das
+responsabilidades. Os resultados do projeto estão consolidados em
+[Avaliação dos resultados](avaliacao.md).
