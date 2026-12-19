@@ -1,37 +1,29 @@
 # Status do projeto
 
-???+ abstract "Fase 1: Preparação do ambiente"
-    - [ ] Criar repositório gitlab
-    - [ ] Instalar ferramentas do projeto
-    
+## Parte 1 · Dados e preparação
 
-???+ abstract "Fase 2: Entendimento de negócio"
-    - [ ] Elaborar projeto inicial
-    - [ ] Produzir relatório mineração dos dados
+| Entrega | Evidência observada |
+|---|---|
+| Entendimento de negócio e critérios | Três objetivos sobre phishing e URLs maliciosas, Canvas e metas de avaliação em [negócio](entendimento-negocio.md) e [critérios de sucesso](criterios-sucesso.md) |
+| Origem e dicionário | UCI 967 conferida por hashes. UCI 327 e DOCX verificados. Campos e cobertura do PhishTank documentados. |
+| Qualidade e preparação | 235.795 linhas na origem e 234.894 no supervisionado. A base não supervisionada tem 234.895 registros, com um rótulo de avaliação ausente por conflito. |
+| Separação por domínio | 189.866 registros de treino e 45.028 de teste. Sobreposição de grupos, IDs e URLs igual a zero. |
+| Reprodutibilidade | Uma geração independente reproduziu os seis Parquets e os dois JSONs tratados byte a byte. |
+| Perfis de atributos | Perfis com e sem índice verificados no treino. O perfil não supervisionado tem seleção fixa de atributos e rótulos em uma relação separada. |
+| EDA do objetivo 1 | Notebook executado no treino com cinco figuras e nove tabelas de apoio. Os resultados estão na [análise exploratória](analise-exploratoria.md). |
+| Validações locais | Ruff, Pytest, pre-commit nos arquivos da entrega e build estrito do MkDocs passaram. |
 
-???+ abstract "Fase 3: Entendimento dos dados"    
-    - [ ] Gerar conjunto de dados
-    - [ ] Produzir relatório qualidade dos dados
-    - [ ] Realizar descrição dos dados
-    - [ ] Realizar análise exploratória
-    - [ ] Produzir relatório do entendimento dos dados
+O diagnóstico e o contrato estão em [entendimento dos dados](entendimento-dados.md)
+e [preparação dos dados](preparacao.md).
 
-???+ abstract "Fase 4: Preparação dos dados"
-    - [ ] Gerar script de limpeza dos dados
-    - [ ] Gerar conjunto de dados processado
-    - [ ] Produzir relatório preparação dos dados
+## Continuidade da equipe
 
-???+ abstract "Fase 5: Modelagem"
-    - [ ] Gerar desenho do experimento da modelagem
-    - [ ] Gerar script da modelagem
-    - [ ] Produzir relatório com os resultados
+| Etapa | Situação e próximo passo |
+|---|---|
+| Parte 2 · Aprendizado supervisionado | Pendente. Usar os dados preparados por `record_id`, manter `domain_group` nas dobras do treino e comparar os perfis `sem_similaridade` e `com_similaridade`. Phishing é a classe positiva de código `0`. |
+| Parte 3 · Aprendizado não supervisionado | Pendente. Usar a matriz de atributos sem rótulo e vincular o arquivo de avaliação apenas depois do agrupamento. |
+| Parte 4 · Tempo, integração e finalização | Pendente. Verificar os termos e a cobertura do PhishTank antes da coleta para análise temporal e de marcas. |
 
-???+ abstract "Fase 6: Avaliação"
-    - [ ] Produzir relatório da avaliação dos resultados
-    - [ ] Produzir relatório das próximas etapas
-
-???+ abstract "Fase 7: Implementação"
-    - [ ] Gerar desenho da implementação
-    - [ ] Desenvolver script da implementação
-    - [ ] Produzir relatório de monitoramento e manutenção dos modelos
-    - [ ] Produzir relatório final contendo todas as fases anteriores
+A PhiUSIIL carece de datas confiáveis por linha, portanto a generalização
+temporal permanece sem avaliação. Os nomes dos responsáveis pelas Partes 2
+a 4 aguardam confirmação.

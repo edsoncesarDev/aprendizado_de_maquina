@@ -3,6 +3,10 @@
 Liste as tarefas disponíveis com `uv run invoke --list`.
 """
 
+from pathlib import Path
+from shlex import quote
+from tempfile import TemporaryDirectory
+
 from invoke import task
 
 
@@ -28,6 +32,32 @@ def docs(c):
 def build(c):
     """Gera o site estático da documentação no diretório site/."""
     c.run("mkdocs build")
+
+
+@task(help={"arquivo": "ZIP oficial da UCI 967 já baixado (opcional)."})
+def ingestao(c, arquivo=None):
+    """Obtém e verifica o snapshot original da PhiUSIIL."""
+    comando = "python -m src.data.ingestao"
+    if arquivo is not None:
+        comando += f" --arquivo {quote(arquivo)}"
+    c.run(comando)
+
+
+@task
+def preparacao(c):
+    """Valida a PhiUSIIL e gera dados tratados e partições por domínio."""
+    c.run("python -m src.data.preparacao")
+
+
+@task
+def notebooks(c):
+    """Executa o notebook do objetivo 1 e gera tabelas e figuras."""
+    notebook = Path("notebooks/01-obj1-caracteristicas-phishing.ipynb")
+    with TemporaryDirectory(prefix="phiusiil-notebooks-") as destino:
+        c.run(
+            "jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=240 "
+            f"--output-dir={quote(destino)} {quote(str(notebook))}"
+        )
 
 
 @task

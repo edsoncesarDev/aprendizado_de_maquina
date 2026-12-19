@@ -1,7 +1,7 @@
 [project]
 name = "src"
 version = "0.1.0"
-description = "Template de projetos de ciência de dados"
+description = "Detecção de phishing e URLs maliciosas com aprendizado de máquina"
 authors = [{ name = "Aislan Freitas", email = "aislansf@gmail.com" }]
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -18,6 +18,8 @@ dependencies = [
     "circlify>=0.15.1",
     "category-encoders>=2.11.1",
     "umap-learn>=0.5.12",
+    "tldextract>=5.3,<6",
+    "pyarrow>=24,<25",
 ]
 
 [dependency-groups]
