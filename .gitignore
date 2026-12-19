@@ -185,3 +185,12 @@ cython_debug/
 
 # ruff
 .ruff_cache/
+
+# Snapshots e tabelas locais da Parte 1
+/data/raw/phiusiil/
+/data/external/uci-327/
+/data/processed/phiusiil/
+/data/processed/eda/
+
+# Snapshot local do PhishTank (Parte 4): URLs maliciosas ativas e termos de uso próprios
+/data/external/phishtank/

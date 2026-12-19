@@ -1,0 +1,48 @@
+{
+  "regras": {
+    "deduplicacao": "uma linha por phish_id, a de submission_time mais antigo",
+    "fuso": "UTC",
+    "janela": "período M de submission_time; só janelas completas",
+    "marca": "strip + espaços colapsados + união sem caixa; Other/vazio = (sem marca)"
+  },
+  "snapshot": {
+    "sha256": "c8af86acc169fa30c4bdf05d50827b9a98b0ca2bad93f2eb6b399815950555e8",
+    "obtido_em_utc": "2026-12-19T21:24:24+00:00",
+    "modo": "cópia local obtida pelo usuário no endereço oficial",
+    "instante_referencia": "2026-12-19T20:11:49+00:00"
+  },
+  "linhas_lidas": 41567,
+  "sem_phish_id": 0,
+  "duplicatas_removidas": 0,
+  "registros": 41567,
+  "submission_time_invalido": 0,
+  "marcas_unidas_por_caixa": 0,
+  "periodo": {
+    "submission_min": "2013-05-28T15:59:31+00:00",
+    "submission_max": "2026-12-19T19:49:19+00:00"
+  },
+  "fracao_com_marca_total": 0.09096158009959823,
+  "sem_marca_total": 37786,
+  "marcas_distintas": 83,
+  "janelas_comparaveis": [
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "registros_nas_janelas": 3472,
+  "fracao_com_marca_janelas": 0.2926267281105991,
+  "fracao_registros_nas_janelas": 0.08352779849399765,
+  "marcas_principais": [
+    "Allegro",
+    "Amazon.com",
+    "Internal Revenue Service",
+    "Facebook",
+    "Microsoft"
+  ],
+  "dia_semana_mais_denuncias": "sex",
+  "dia_semana_menos_denuncias": "dom",
+  "verificacao_mediana_h_janelas": 0.19916666666666666
+}

@@ -1,0 +1,145 @@
+referencia,janela,atributo,psi,registros,situacao
+treino completo,2026-06,url_chars,0.6822986044348867,520,mudança
+treino completo,2026-06,url_host_chars,0.735448934357834,520,mudança
+treino completo,2026-06,url_path_chars,2.216748829014949,520,mudança
+treino completo,2026-06,url_query_chars,0.3283305176190053,520,mudança
+treino completo,2026-06,url_digits,0.4886076582513792,520,mudança
+treino completo,2026-06,url_letters,0.4708013173146947,520,mudança
+treino completo,2026-06,url_percent_signs,0.08100428195253272,520,estável
+treino completo,2026-06,url_equal_signs,0.2950624483022702,520,mudança
+treino completo,2026-06,url_ampersands,0.00693450751937445,520,estável
+treino completo,2026-06,url_host_is_ip,0.00018814077878961588,520,estável
+treino completo,2026-06,url_scheme_is_https,0.09220763079370828,520,estável
+treino completo,2026-06,url_tld,1.7133981900938553,520,mudança
+treino completo,2026-07,url_chars,0.9551887245474823,451,mudança
+treino completo,2026-07,url_host_chars,0.5988525271886741,451,mudança
+treino completo,2026-07,url_path_chars,1.6784954553705251,451,mudança
+treino completo,2026-07,url_query_chars,0.160815558138832,451,atenção
+treino completo,2026-07,url_digits,0.5388039973987351,451,mudança
+treino completo,2026-07,url_letters,0.6134603527367709,451,mudança
+treino completo,2026-07,url_percent_signs,0.00423640135464006,451,estável
+treino completo,2026-07,url_equal_signs,0.15799630452993618,451,atenção
+treino completo,2026-07,url_ampersands,0.002040005861206347,451,estável
+treino completo,2026-07,url_host_is_ip,0.00802643086256826,451,estável
+treino completo,2026-07,url_scheme_is_https,0.00923714378681792,451,estável
+treino completo,2026-07,url_tld,2.455779435543044,451,mudança
+treino completo,2026-08,url_chars,0.5276698996288836,405,mudança
+treino completo,2026-08,url_host_chars,0.34510019288754024,405,mudança
+treino completo,2026-08,url_path_chars,2.106458045110107,405,mudança
+treino completo,2026-08,url_query_chars,0.0647346576191411,405,estável
+treino completo,2026-08,url_digits,0.39107984258235107,405,mudança
+treino completo,2026-08,url_letters,0.36394949403309373,405,mudança
+treino completo,2026-08,url_percent_signs,0.010007686473703939,405,estável
+treino completo,2026-08,url_equal_signs,0.07376546437932444,405,estável
+treino completo,2026-08,url_ampersands,0.0036122075887246074,405,estável
+treino completo,2026-08,url_host_is_ip,0.00802643086256826,405,estável
+treino completo,2026-08,url_scheme_is_https,5.637018763922654e-05,405,estável
+treino completo,2026-08,url_tld,2.177126025110434,405,mudança
+treino completo,2026-09,url_chars,0.6208448168273794,217,mudança
+treino completo,2026-09,url_host_chars,0.4235832116100348,217,mudança
+treino completo,2026-09,url_path_chars,1.8860129390284075,217,mudança
+treino completo,2026-09,url_query_chars,0.050490803962492455,217,estável
+treino completo,2026-09,url_digits,0.4226918845679688,217,mudança
+treino completo,2026-09,url_letters,0.3756316392913765,217,mudança
+treino completo,2026-09,url_percent_signs,0.012892958849277691,217,estável
+treino completo,2026-09,url_equal_signs,0.04179406944334062,217,estável
+treino completo,2026-09,url_ampersands,0.006894807854140656,217,estável
+treino completo,2026-09,url_host_is_ip,0.00802643086256826,217,estável
+treino completo,2026-09,url_scheme_is_https,0.05613580185481959,217,estável
+treino completo,2026-09,url_tld,2.1235228698378728,217,mudança
+treino completo,2026-10,url_chars,0.7560035345062367,442,mudança
+treino completo,2026-10,url_host_chars,0.3760332334593319,442,mudança
+treino completo,2026-10,url_path_chars,1.6063266274119155,442,mudança
+treino completo,2026-10,url_query_chars,0.06904315385394269,442,estável
+treino completo,2026-10,url_digits,0.3430103128186301,442,mudança
+treino completo,2026-10,url_letters,0.5017206560612713,442,mudança
+treino completo,2026-10,url_percent_signs,0.0016880936898229087,442,estável
+treino completo,2026-10,url_equal_signs,0.06460709747988398,442,estável
+treino completo,2026-10,url_ampersands,0.004156897452772599,442,estável
+treino completo,2026-10,url_host_is_ip,3.935406364115443e-05,442,estável
+treino completo,2026-10,url_scheme_is_https,0.0738904381620358,442,estável
+treino completo,2026-10,url_tld,2.08752068947779,442,mudança
+treino completo,2026-11,url_chars,0.6850513237521246,1434,mudança
+treino completo,2026-11,url_host_chars,0.31031389571846457,1434,mudança
+treino completo,2026-11,url_path_chars,1.034417994323768,1434,mudança
+treino completo,2026-11,url_query_chars,0.077312862284322,1434,estável
+treino completo,2026-11,url_digits,0.4091624159007825,1434,mudança
+treino completo,2026-11,url_letters,0.33607493051324827,1434,mudança
+treino completo,2026-11,url_percent_signs,0.009101241746939433,1434,estável
+treino completo,2026-11,url_equal_signs,0.08873410156930842,1434,estável
+treino completo,2026-11,url_ampersands,0.0061006586731824465,1434,estável
+treino completo,2026-11,url_host_is_ip,0.0007890423618504363,1434,estável
+treino completo,2026-11,url_scheme_is_https,0.02583998844269069,1434,estável
+treino completo,2026-11,url_tld,2.893284763445114,1434,mudança
+treino só phishing,2026-06,url_chars,0.1278773754256196,520,atenção
+treino só phishing,2026-06,url_host_chars,0.506356037566975,520,mudança
+treino só phishing,2026-06,url_path_chars,0.6596187257922072,520,mudança
+treino só phishing,2026-06,url_query_chars,0.148161983098005,520,atenção
+treino só phishing,2026-06,url_digits,0.08053842513509864,520,estável
+treino só phishing,2026-06,url_letters,0.12690989252681564,520,atenção
+treino só phishing,2026-06,url_percent_signs,0.044102578239412216,520,estável
+treino só phishing,2026-06,url_equal_signs,0.13291813541198116,520,atenção
+treino só phishing,2026-06,url_ampersands,0.0011736173099267215,520,estável
+treino só phishing,2026-06,url_host_is_ip,0.004593453586380643,520,estável
+treino só phishing,2026-06,url_scheme_is_https,0.8510287735890669,520,mudança
+treino só phishing,2026-06,url_tld,1.2117005829549776,520,mudança
+treino só phishing,2026-07,url_chars,0.27263887088542316,451,mudança
+treino só phishing,2026-07,url_host_chars,0.2161958709673548,451,atenção
+treino só phishing,2026-07,url_path_chars,0.4030729333254348,451,mudança
+treino só phishing,2026-07,url_query_chars,0.04805789523657782,451,estável
+treino só phishing,2026-07,url_digits,0.0992176033581856,451,estável
+treino só phishing,2026-07,url_letters,0.2576811852300341,451,mudança
+treino só phishing,2026-07,url_percent_signs,2.1001932864963435e-07,451,estável
+treino só phishing,2026-07,url_equal_signs,0.05034112317127915,451,estável
+treino só phishing,2026-07,url_ampersands,0.005218855991028285,451,estável
+treino só phishing,2026-07,url_host_is_ip,0.024019362893340165,451,estável
+treino só phishing,2026-07,url_scheme_is_https,0.5030672661538149,451,mudança
+treino só phishing,2026-07,url_tld,1.5571676193317328,451,mudança
+treino só phishing,2026-08,url_chars,0.1865987838916586,405,atenção
+treino só phishing,2026-08,url_host_chars,0.2138450271918399,405,atenção
+treino só phishing,2026-08,url_path_chars,0.5662069707126013,405,mudança
+treino só phishing,2026-08,url_query_chars,0.00594560684942445,405,estável
+treino só phishing,2026-08,url_digits,0.07960361874294677,405,estável
+treino só phishing,2026-08,url_letters,0.14462861697335697,405,atenção
+treino só phishing,2026-08,url_percent_signs,0.0011308359358125479,405,estável
+treino só phishing,2026-08,url_equal_signs,0.01052247368867847,405,estável
+treino só phishing,2026-08,url_ampersands,0.0032829155972823125,405,estável
+treino só phishing,2026-08,url_host_is_ip,0.024019362893340165,405,estável
+treino só phishing,2026-08,url_scheme_is_https,0.38389664045879895,405,mudança
+treino só phishing,2026-08,url_tld,1.7033679878880916,405,mudança
+treino só phishing,2026-09,url_chars,0.22427571646760866,217,atenção
+treino só phishing,2026-09,url_host_chars,0.22840223260690828,217,atenção
+treino só phishing,2026-09,url_path_chars,0.5653572320922916,217,mudança
+treino só phishing,2026-09,url_query_chars,0.0023134324516289047,217,estável
+treino só phishing,2026-09,url_digits,0.05255946900550126,217,estável
+treino só phishing,2026-09,url_letters,0.24663406038112423,217,atenção
+treino só phishing,2026-09,url_percent_signs,0.0021813234943814613,217,estável
+treino só phishing,2026-09,url_equal_signs,0.0013786827731102958,217,estável
+treino só phishing,2026-09,url_ampersands,0.001189877634866694,217,estável
+treino só phishing,2026-09,url_host_is_ip,0.024019362893340165,217,estável
+treino só phishing,2026-09,url_scheme_is_https,0.7281774051391061,217,mudança
+treino só phishing,2026-09,url_tld,1.5162518781588044,217,mudança
+treino só phishing,2026-10,url_chars,0.24134922463736996,442,atenção
+treino só phishing,2026-10,url_host_chars,0.13504583688306204,442,atenção
+treino só phishing,2026-10,url_path_chars,0.34009460229548144,442,mudança
+treino só phishing,2026-10,url_query_chars,0.007262867979313809,442,estável
+treino só phishing,2026-10,url_digits,0.010191062234408325,442,estável
+treino só phishing,2026-10,url_letters,0.18821471366947734,442,atenção
+treino só phishing,2026-10,url_percent_signs,0.0005832867561024245,442,estável
+treino só phishing,2026-10,url_equal_signs,0.0073351461077896425,442,estável
+treino só phishing,2026-10,url_ampersands,0.002802265825994032,442,estável
+treino só phishing,2026-10,url_host_is_ip,0.0036047231755313115,442,estável
+treino só phishing,2026-10,url_scheme_is_https,0.7910772791772721,442,mudança
+treino só phishing,2026-10,url_tld,1.619082402214676,442,mudança
+treino só phishing,2026-11,url_chars,0.22015992446688273,1434,atenção
+treino só phishing,2026-11,url_host_chars,0.08916922685214336,1434,estável
+treino só phishing,2026-11,url_path_chars,0.14134727973960456,1434,atenção
+treino só phishing,2026-11,url_query_chars,0.01002052510055955,1434,estável
+treino só phishing,2026-11,url_digits,0.027820009950604203,1434,estável
+treino só phishing,2026-11,url_letters,0.13999445870152474,1434,atenção
+treino só phishing,2026-11,url_percent_signs,0.0008483906280280999,1434,estável
+treino só phishing,2026-11,url_equal_signs,0.016406203492429102,1434,estável
+treino só phishing,2026-11,url_ampersands,0.001550863902289309,1434,estável
+treino só phishing,2026-11,url_host_is_ip,0.0006353273670133152,1434,estável
+treino só phishing,2026-11,url_scheme_is_https,0.6008135519149566,1434,mudança
+treino só phishing,2026-11,url_tld,2.2464264096855455,1434,mudança
