@@ -206,3 +206,9 @@ são propostas para a Parte 4. [Documentação do desenvolvedor](https://phishta
 | `verification_time` | Temporal, texto ISO 8601 | Data e hora da confirmação do caso pela comunidade. | `2025-02-04T15:05:00+00:00` | Validar os fusos e medir tempo entre denúncia e verificação. | Informação futura para previsão anterior à verificação. |
 | `online` | Binária em conceito, texto | Sinal de que o caso está online. O recorte documentado contém `yes`. | `yes` | Examinar a composição e cobertura do snapshot. | Exclui casos indisponíveis na coleta, gerando viés de sobrevivência. |
 | `target` | Nominal, texto | Empresa ou marca imitada quando identificada. | `Banco Exemplo` | Normalizar nomes com regra transparente e contar ausentes antes do ranking. | Cobertura incompleta e variantes de nomes podem mudar posições no ranking. |
+
+No snapshot de 19/12/2026 (41.567 linhas), `verified` e `online` valem `yes` em todas as
+linhas, nenhum campo está vazio e `target` vale `Other` em 37.786 linhas (90,9%). Alguns
+nomes de `target` vêm com entidades HTML (`AT&amp;T`) e com UTF-8 codificado duas vezes
+(`SociÃ©tÃ©`); a regra de normalização da Parte 4 conserta os dois casos
+(`src/model/temporal.py`).

@@ -146,7 +146,9 @@ mede associação e não valida a existência de campanhas.
 A [documentação de fontes](fonte-dados.md#phishtank-feed-online-valid) reúne
 o mecanismo de obtenção do feed PhishTank, os campos disponíveis, os termos e
 as limitações de cobertura. A base principal não tem campos temporais nem
-marca-alvo.
+marca-alvo. Os resultados da Parte 4, que usam o snapshot do feed e os
+atributos lexicais deste contrato, estão em
+[Análise temporal e integração](analise-temporal.md).
 
 ## Reprodução
 

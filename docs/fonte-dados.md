@@ -84,20 +84,46 @@ contém só phishing. Para classificação binária, uma fonte legítima externa
 introduziria diferenças de origem, método e período de coleta a avaliar.
 [Documentação para desenvolvedores](https://phishtank.org/developer_info.php)
 
-Para a Parte 4, consultar os termos do provedor e usar um formato oficial com
-um cabeçalho `User-Agent` descritivo. Coletas automatizadas devem usar a chave
-prevista pela documentação, guardada fora do repositório e dos registros,
-respeitando os limites e a periodicidade do serviço. Guardar cada snapshot
-autorizado em `data/external/` com data UTC, checksum, procedência e tamanho.
-Ler URLs como texto local, validar horários, quantificar marcas ausentes e
-avaliar viés de cobertura antes de comparar períodos. Não há extração do feed
-nesta entrega. [Termos do PhishTank](https://phishtank.org/terms.php) · [Termos gerais da Cisco](https://www.cisco.com/c/en/us/about/legal/cloud-and-software/end_user_license_agreement.html)
+**Snapshot da Parte 4.** Um snapshot do `online-valid.csv` foi obtido em **19/12/2026**. A
+coleta automatizada fez uma requisição, com `User-Agent` descritivo e sem chave, e recebeu
+HTTP 429: o limite do serviço para clientes sem chave (75 requisições a cada 3 dias, pelos
+cabeçalhos `X-Request-Limit` e `X-Request-Limit-Interval`) estava esgotado. Não houve nova
+tentativa. O arquivo foi baixado pelo integrante da Parte 4 no endereço oficial, a partir de
+outra rede, e importado sem rede por `uv run invoke phishtank --arquivo`.
+
+| Arquivo em `data/external/phishtank/2026-12-19/` | Tamanho em bytes | SHA-256 |
+|---|---:|---|
+| `online-valid.csv` | 7.983.606 | `c8af86acc169fa30c4bdf05d50827b9a98b0ca2bad93f2eb6b399815950555e8` |
+
+O `manifesto.json` registra fonte, modo de obtenção, horário do download (21:18 UTC) e da
+importação, tamanho e hash. A pasta está no `.gitignore`: o feed contém URLs maliciosas
+ativas e tem termos próprios. Só agregados sem URL são versionados, em `reports/temporal/` e
+`reports/integracao/`. O relatório de qualidade e o período coberto estão em
+[Análise temporal e integração](analise-temporal.md#o-snapshot-do-phishtank).
+
+**Termos de uso** (leitura de 19/12/2026 de [phishtank.org/terms.php](https://phishtank.org/terms.php)):
+
+- o serviço é operado pelo Cisco Talos; a página remete ao contrato de licença da Cisco e
+  mantém o texto arquivado dos termos da OpenDNS;
+- os termos separam **dados** (o que a API e os arquivos entregam), disponíveis inclusive para
+  uso comercial sem custo, de **conteúdo** do site, com licença pessoal e não comercial;
+- não há regra explícita sobre redistribuir os dados. Por cautela, o projeto não redistribui
+  as URLs e publica só contagens e proporções;
+- automação só dentro do uso aceitável da API, sem carga desproporcional à infraestrutura. A
+  documentação para desenvolvedores prevê uma chave por aplicação para coletas periódicas;
+- os dados não têm garantia de precisão ou completude, e o serviço é fornecido "como está".
+
+Para novas coletas, use `uv run invoke phishtank --novo` (uma requisição, recusada se já
+houver snapshot no mesmo dia UTC), de preferência com a chave de aplicação, guardada fora do
+repositório. Leia as URLs só como texto local, valide horários e quantifique marcas ausentes
+antes de comparar períodos. [Termos gerais da Cisco](https://www.cisco.com/c/en/us/about/legal/cloud-and-software/end_user_license_agreement.html)
 
 ## Reprodução
 
 ```bash
 uv run invoke ingestao
 uv run invoke preparacao
+uv run invoke phishtank
 ```
 
 Quando já houver uma cópia oficial do ZIP, use
