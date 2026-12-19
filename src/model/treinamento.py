@@ -1,5 +1,6 @@
-from pathlib import Path
 import time
+from pathlib import Path
+
 import joblib
 import matplotlib.pyplot as plt
 import numpy as np
@@ -24,6 +25,7 @@ from sklearn.svm import LinearSVC
 
 try:
     from xgboost import XGBClassifier
+
     TEM_XGBOOST = True
 except ImportError:
     TEM_XGBOOST = False
@@ -54,13 +56,21 @@ def carregar_treino_teste() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.S
     df_particoes = pd.read_parquet(arq_particoes)
 
     col_alvo = next(
-        (c for c in ["phishing", "target", "alvo", "label", "Label", "classe", "y"] if c in df_rotulos.columns),
+        (
+            c
+            for c in ["phishing", "target", "alvo", "label", "Label", "classe", "y"]
+            if c in df_rotulos.columns
+        ),
         df_rotulos.columns[0],
     )
     y_completo = pd.Series(df_rotulos[col_alvo].to_numpy(dtype=np.int64), name="phishing")
 
     col_part = next(
-        (c for c in ["particao", "split", "conjunto", "subset", "is_test"] if c in df_particoes.columns),
+        (
+            c
+            for c in ["particao", "split", "conjunto", "subset", "is_test"]
+            if c in df_particoes.columns
+        ),
         df_particoes.columns[0],
     )
     serie_part = df_particoes[col_part].astype(str).str.lower().str.strip()
@@ -131,24 +141,35 @@ def preparar_matrizes(
 def instanciar_modelos():
     """Retorna os 6 algoritmos recomendados para o Tema 04."""
     modelos = {
-        "Regressao_Logistica": Pipeline([
-            ("scaler", StandardScaler()),
-            ("clf", LogisticRegression(solver="lbfgs", max_iter=1000, random_state=42)),
-        ]),
-        "Naive_Bayes": Pipeline([
-            ("scaler", StandardScaler()),
-            ("clf", GaussianNB()),
-        ]),
-        "KNN_k5": Pipeline([
-            ("scaler", StandardScaler()),
-            ("clf", KNeighborsClassifier(n_neighbors=5, n_jobs=-1)),
-        ]),
-        "SVM_Linear": Pipeline([
-            ("scaler", StandardScaler()),
-            ("clf", CalibratedClassifierCV(
-                LinearSVC(dual=False, tol=1e-3, random_state=42, max_iter=2000), cv=3
-            )),
-        ]),
+        "Regressao_Logistica": Pipeline(
+            [
+                ("scaler", StandardScaler()),
+                ("clf", LogisticRegression(solver="lbfgs", max_iter=1000, random_state=42)),
+            ]
+        ),
+        "Naive_Bayes": Pipeline(
+            [
+                ("scaler", StandardScaler()),
+                ("clf", GaussianNB()),
+            ]
+        ),
+        "KNN_k5": Pipeline(
+            [
+                ("scaler", StandardScaler()),
+                ("clf", KNeighborsClassifier(n_neighbors=5, n_jobs=-1)),
+            ]
+        ),
+        "SVM_Linear": Pipeline(
+            [
+                ("scaler", StandardScaler()),
+                (
+                    "clf",
+                    CalibratedClassifierCV(
+                        LinearSVC(dual=False, tol=1e-3, random_state=42, max_iter=2000), cv=3
+                    ),
+                ),
+            ]
+        ),
         "Random_Forest": RandomForestClassifier(
             n_estimators=150, max_depth=20, random_state=42, n_jobs=-1
         ),
@@ -186,16 +207,18 @@ def avaliar_cenario(X_train, X_test, y_train, y_test, nome_cenario: str):
         duracao = time.perf_counter() - inicio
         print(f"concluído em {duracao:.1f}s")
 
-        resultados.append({
-            "Cenario": nome_cenario,
-            "Modelo": nome,
-            "Accuracy": round(accuracy_score(y_test, y_pred), 5),
-            "Precision": round(precision_score(y_test, y_pred), 5),
-            "Recall": round(recall_score(y_test, y_pred), 5),
-            "F1_Score": round(f1_score(y_test, y_pred), 5),
-            "ROC_AUC": round(roc_auc_score(y_test, y_prob), 5),
-            "Tempo_s": round(duracao, 1),
-        })
+        resultados.append(
+            {
+                "Cenario": nome_cenario,
+                "Modelo": nome,
+                "Accuracy": round(accuracy_score(y_test, y_pred), 5),
+                "Precision": round(precision_score(y_test, y_pred), 5),
+                "Recall": round(recall_score(y_test, y_pred), 5),
+                "F1_Score": round(f1_score(y_test, y_pred), 5),
+                "ROC_AUC": round(roc_auc_score(y_test, y_prob), 5),
+                "Tempo_s": round(duracao, 1),
+            }
+        )
         modelos_treinados[nome] = modelo
 
     df_res = pd.DataFrame(resultados).sort_values(by="F1_Score", ascending=False)
@@ -205,7 +228,9 @@ def avaliar_cenario(X_train, X_test, y_train, y_test, nome_cenario: str):
 
 def salvar_grafico_importancia(rf_model, colunas, caminho_saida: Path, titulo: str):
     """Salva gráfico de barras horizontais com os 15 atributos mais importantes."""
-    importancias = pd.Series(rf_model.feature_importances_, index=colunas).sort_values(ascending=True)
+    importancias = pd.Series(rf_model.feature_importances_, index=colunas).sort_values(
+        ascending=True
+    )
     top15 = importancias.tail(15)
 
     plt.figure(figsize=(10, 6))
