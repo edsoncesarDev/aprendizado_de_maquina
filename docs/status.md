@@ -21,7 +21,7 @@ e [preparação dos dados](preparacao.md).
 | Etapa | Situação e próximo passo |
 |---|---|
 | Parte 2 · Aprendizado supervisionado | Pendente. Usar os dados preparados por `record_id`, manter `domain_group` nas dobras do treino e comparar os perfis `sem_similaridade` e `com_similaridade`. Phishing é a classe positiva de código `0`. |
-| Parte 3 · Aprendizado não supervisionado | Pendente. Usar a matriz de atributos sem rótulo e vincular o arquivo de avaliação apenas depois do agrupamento. |
+| Parte 3 · Aprendizado não supervisionado | Concluída. K-Means, Hierárquica, DBSCAN (atributos e n-gramas) e PCA, com comparação posterior com os rótulos. Resultados em [modelagem não supervisionada](modelagem-nao-supervisionada.md). |
 | Parte 4 · Tempo, integração e finalização | Pendente. Verificar os termos e a cobertura do PhishTank antes da coleta para análise temporal e de marcas. |
 
 A PhiUSIIL carece de datas confiáveis por linha, portanto a generalização

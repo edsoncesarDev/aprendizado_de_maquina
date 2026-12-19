@@ -13,6 +13,7 @@ nav:
   - Análise exploratória: analise-exploratoria.md
   - Preparação dos dados: preparacao.md
   - Modelagem dos dados: modelagem.md
+  - Modelagem não supervisionada: modelagem-nao-supervisionada.md
   - Avaliação dos resultados: avaliacao.md
   - Implementação: implementacao.md
   - Status do projeto: status.md

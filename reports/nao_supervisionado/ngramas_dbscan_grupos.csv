@@ -1,0 +1,7 @@
+grupo,tamanho,phishing,legitimo,fracao_phishing,n_gramas_principais
+-1,212,186,26,0.8773584905660378,'ttp' | 'htt' | '://' | 'tp:' | 'p:/' | 'tps' | 's:/' | 'ps:'
+0,9484,3762,5722,0.3966680725432307,'ww.' | '/ww' | 'www' | '//w' | 'htt' | 'ttp' | '://' | 's:/'
+1,182,182,0,1.0,'pfs' | 'ipf' | 'fs.' | '/ip' | 'baf' | '/ba' | 'afy' | 'fyb'
+2,53,53,0,1.0,'io/' | '.io' | 'e.i' | 'ev-' | 'heo' | 'nth' | 'eon' | 'nsi'
+3,32,32,0,1.0,'kjn' | 'kck' | 'ckj' | 'jnw' | 'akc' | 'aak' | 'haa' | 'ldi'
+4,37,37,0,1.0,'kck' | 'ckj' | 'kjn' | 'akc' | 'jnw' | 'aak' | 'haa' | 'ldi'
